@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>TXT File Creator &amp; Validator for MCV (ady, kbd)</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+color: #1f2328;
+background: #ffffff;
+max-width: 900px;
+margin: 0 auto;
+padding: 32px 24px 64px;
+line-height: 1.6;
+font-size: 16px;
+}
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; }
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; margin-top: 0; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; margin-top: 1.8em; }
+h3 { font-size: 1.2em; margin-top: 1.4em; }
+a { color: #0969da; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+background: #f6f8fa;
+padding: 0.15em 0.4em;
+border-radius: 6px;
+font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+font-size: 0.9em;
+}
+pre {
+background: #f6f8fa;
+padding: 14px;
+border-radius: 8px;
+overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+table {
+border-collapse: collapse;
+width: 100%;
+margin: 1em 0;
+}
+th, td {
+border: 1px solid #d0d7de;
+padding: 6px 12px;
+text-align: left;
+}
+th { background: #f6f8fa; }
+tr:nth-child(even) { background: #fbfbfb; }
+blockquote {
+margin: 1em 0;
+padding: 0.2em 1em;
+color: #57606a;
+border-left: 4px solid #d0d7de;
+background: #f6f8fa;
+}
+hr { border: none; border-top: 1px solid #d0d7de; margin: 2em 0; }
+ul, ol { padding-left: 1.6em; }
+li { margin: 0.25em 0; }
+</style>
+</head>
+<body>
+<h1 id="txt-file-creator--validator-for-mcv-ady-kbd">TXT File Creator
+&amp; Validator for MCV (ady, kbd)</h1>
+<p>A Windows/Excel VBA tool that prepares Adyghe (ady) and Kabardian
+(kbd) sentence collections for submission to the <a href="https://commonvoice.mozilla.org/">Mozilla Common Voice</a>
+project: it classifies sentences by topic, exports them as clean UTF-8
+<code>.txt</code> files, and validates and transliterates them using a
+built-in VBA engine ported from <a href="https://github.com/HarikalarKutusu/circassian-transliterate">circassian-transliterate</a>
+(<code>circ.py</code>). No Python installation is required.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Design &amp; Development</strong></td>
+<td><a href="https://github.com/nemerko">nemerko</a></td>
+</tr>
+<tr class="even">
+<td><strong>Excel Workbook Version</strong></td>
+<td>2.30</td>
+</tr>
+<tr class="odd">
+<td><strong>VBA Application Version</strong></td>
+<td>2.00</td>
+</tr>
+<tr class="even">
+<td><strong>Release Date</strong></td>
+<td>2026-07-19</td>
+</tr>
+<tr class="odd">
+<td><strong>License</strong></td>
+<td><a href="#license">Nemerko Limited Open License (NLO License)</a> —
+source-visible, non-commercial, no derivatives</td>
+</tr>
+<tr class="even">
+<td><strong>Platform</strong></td>
+<td>Windows + Microsoft Excel 2021 or newer (VBA)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The <strong>workbook</strong> (sheets, <code>LUT</code>, templates,
+sample data) and the <strong>VBA application</strong> (the form and its
+macros) are versioned separately. The file name
+(<code>MCV-ady-kbd-txt-creator.xlsm</code>) stays stable across
+releases; the current workbook version is recorded in the
+<code>INFO</code> sheet&#39;s own &quot;File Version History&quot; table, and the <a href="#version-history">Version History</a> below tracks the VBA
+application.</p>
+</blockquote>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a href="#description">Description</a></li>
+<li><a href="#why-this-tool-exists">Why this tool exists</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#installation--first-time-setup">Installation &amp;
+First-Time Setup</a></li>
+<li><a href="#workbook-structure">Workbook Structure</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#output-file-formats">Output File Formats</a></li>
+<li><a href="#domain-field-codes-reference">Domain (Field) Codes
+Reference</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#credits">Credits</a></li>
+<li><a href="#license">License</a></li>
+<li><a href="#version-history">Version History</a></li>
+</ul>
+<h2 id="description">Description</h2>
+<p>TXT File Creator &amp; Validator is a VBA application designed to
+classify Adyghe and Kabardian (Circassian languages) sentences into
+topics, save them in <code>.txt</code> format with UTF-8 encoding,
+validate these files, compute statistics, and perform Turkish-letter
+transliteration efficiently and error-free.</p>
+<h2 id="why-this-tool-exists">Why this tool exists</h2>
+<p>Unlike other, more common languages, preparing and submitting Adyghe
+and Kabardian sentences directly through the Mozilla Common Voice web
+portal can run into a range of problems: unsupported or inconsistent
+characters, spelling variation, and the fact that most native speakers
+of these endangered languages are not literate in them.</p>
+<p>With this tool, sentences are first collected in an Excel workbook,
+tagged by topic, and then classified, checked, and packaged for bulk
+upload to MCV — quickly and without manual errors. It provides:</p>
+<ul>
+<li>Pre-submission validation of sentences against MCV&#39;s formatting
+rules.</li>
+<li>Automatic classification of sentences by topic/domain.</li>
+<li>Correction of invalid characters.</li>
+<li>Sentence, word, and character statistics.</li>
+<li>ady → tr and kbd → tr transliteration.</li>
+</ul>
+<p>All of this is exposed through a single interactive form — no coding
+knowledge required to operate it day-to-day.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li>Bulk-converts a prepared Excel sentence list into UTF-8
+<code>.txt</code> files sized to MCV&#39;s per-file sentence limit.</li>
+<li>Automatically groups sentences by language (ady/kbd), regional
+variant, and domain code (since v1.12).</li>
+<li>One-click statistics: total files, total sentences, total groups,
+min/max/average sentences per file and per group.</li>
+<li>Built-in VBA engine (ported from
+<code>circassian-transliterate</code>/<code>circ.py</code>) validates,
+generates stats for, and transliterates the generated files without
+leaving Excel — no Python installation needed.</li>
+<li>Adjustable validation thresholds (min/max sentence length, min/max
+word count).</li>
+</ul>
+<blockquote>
+<p><strong>Confirmed (2026-07-19):</strong> the native VBA engine&#39;s
+output has been cross-checked byte-for-byte against the original
+<code>circ.py</code> on real generated files and matches exactly. See <a href="#credits">Credits</a> for attribution.</p>
+</blockquote>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Windows 10/11</strong> — the tool uses the Windows folder
+picker and <code>ADODB.Stream</code>, so it will not run in Excel for
+Mac or Excel Online.</li>
+<li><strong>Microsoft Excel 2021 or newer</strong> (or Microsoft 365
+desktop) with <strong>macros enabled</strong>.</li>
+<li>The <strong>ADODB (Microsoft ActiveX Data Objects)</strong>
+component, used internally to read/write UTF-8 text files. This ships
+with Windows/Office by default; no manual VBA reference needs to be
+added, since the workbook creates it via late binding
+(<code>CreateObject(&quot;ADODB.Stream&quot;)</code>).</li>
+</ul>
+<p>No Python installation and no external <code>circ.py</code> file are
+required — validation, transliteration, and statistics all run natively
+inside the workbook&#39;s VBA project.</p>
+<h2 id="installation--first-time-setup">Installation &amp; First-Time
+Setup</h2>
+<ol type="1">
+<li>Download or clone this repository.</li>
+<li>Open <code>MCV-ady-kbd-txt-creator.xlsm</code> in Excel.</li>
+<li>If Excel shows a security warning bar, click <strong>Enable
+Content</strong> to allow the macros to run. (If the file was downloaded
+from the internet, you may first need to right-click it →
+<strong>Properties</strong> → <strong>Unblock</strong>.)</li>
+</ol>
+<p>That&#39;s it — no separate interpreter or external tool to install.</p>
+<h2 id="workbook-structure">Workbook Structure</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Sheet</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>INFO</code></td>
+<td>Bilingual (TR/EN) cover sheet describing the CC0 / public-domain
+terms under which community-submitted sentences are collected, plus the
+language, variant, and source metadata used for the MCV submission.</td>
+</tr>
+<tr class="even">
+<td><code>ady-Cyrl-{empty}</code></td>
+<td>The blank template you copy for each new batch of sentences. Rename
+the copy to match the variant you&#39;re preparing (e.g.
+<code>ady-Cyrl-x</code>, <code>kbd-Cyrl-x</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>LUT</code></td>
+<td>Lookup table of domain/topic codes (see <a href="#domain-field-codes-reference">Domain Codes Reference</a>) used to
+fill in the <em>Alanlar / Domains</em> column.</td>
+</tr>
+<tr class="even">
+<td><code>HowTo</code></td>
+<td>In-workbook, Turkish-language quick-reference for filling in the
+sentence sheet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sentence-sheet-columns">Sentence sheet columns</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Header</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Variant</td>
+<td>Optional. Write a code such as <code>RU</code> if the sentence
+includes Russian words or place/institution names, <code>TR</code> for
+Turkish words, and so on. Leave blank for sentences made up purely of
+Circassian vocabulary.</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>No</td>
+<td>Auto-incrementing row number (formula — don&#39;t edit).</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Kim / Who</td>
+<td>Initials of the contributor who wrote the sentence, e.g.
+<code>MUN</code>.</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>Cümle / Sentence</td>
+<td>The sentence text. Each cell should hold exactly one sentence and
+end with sentence-ending punctuation.</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>Uzunluk / Length</td>
+<td>Character count, calculated automatically from column D (formula —
+don&#39;t edit).</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td>Kelime / Words</td>
+<td>Word count, calculated automatically from column D (formula — don&#39;t
+edit).</td>
+</tr>
+<tr class="odd">
+<td>G</td>
+<td>Alanlar / Domains</td>
+<td>One to three domain codes from the <code>LUT</code> sheet,
+comma-separated (e.g. <code>5, 8</code>). Defaults to <code>5</code>
+(General) until changed.</td>
+</tr>
+<tr class="even">
+<td>H, I</td>
+<td>Onay-1 / Onay-2 (Verified-1/2)</td>
+<td>Reserved for a two-stage review/proofreading sign-off.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="usage">Usage</h2>
+<h3 id="1-prepare-your-sentences">1. Prepare your sentences</h3>
+<p>Copy the <code>ady-Cyrl-{empty}</code> sheet, rename it for your
+batch, and fill in the <strong>Variant</strong>,
+<strong>Kim/Who</strong>, <strong>Cümle/Sentence</strong>, and
+<strong>Alanlar/Domains</strong> columns as described above.</p>
+<h3 id="2-open-the-tool">2. Open the tool</h3>
+<p>Click the <strong>Create TXT Files(s)</strong> button on the workbook
+to open the <code>TXT File Creator &amp; Validator</code> form.</p>
+<h3 id="3-create-txt-files-tab-1">3. Create TXT files (tab 1)</h3>
+<ol type="1">
+<li><strong>Select Source Sheet</strong> — choose the sentence sheet you
+prepared.</li>
+<li><strong>Limit</strong> — set the maximum number of sentences per
+output <code>.txt</code> file.</li>
+<li><strong>Select Target Folder</strong> — choose a destination folder
+(this also enables the <em>Create TXT Files</em> button).</li>
+<li>Click <strong>Create TXT Files</strong> to generate the grouped
+<code>.txt</code> files. The generated file names appear in the list,
+and the form&#39;s second tab becomes available.</li>
+<li>Optionally click <strong>Calculate Stats</strong> for a summary
+(total files, total sentences, total groups, min/max/average sentences
+per file and per group) or <strong>Open the destination folder</strong>
+to jump straight to Explorer.</li>
+</ol>
+<h3 id="4-validate--transliterate-tab-2">4. Validate / transliterate
+(tab 2)</h3>
+<ol type="1">
+<li>Choose a <strong>Mode</strong> (<code>validate</code>,
+<code>stats</code>, or <code>trans</code>) and a <strong>Lang.
+Code</strong> (<code>ady</code> or <code>kbd</code>). The action button
+relabels itself to match, e.g. <em>&quot;validate ady TXT files&quot;</em>.</li>
+<li>Optionally tick the checkbox to enable custom validation parameters
+(min/max sentence length, min/max word count); otherwise the built-in
+defaults are used.</li>
+<li>Click the action button. Each generated file is processed instantly,
+in-process — there&#39;s no external window to wait for. The console log and
+a final &quot;Process completed for all files&quot; message confirm when it&#39;s
+done.</li>
+</ol>
+<h2 id="output-file-formats">Output File Formats</h2>
+<ul>
+<li><code>.txt</code> (UTF-8)</li>
+<li><code>.tsv</code> (UTF-8)</li>
+</ul>
+<p><strong>1. Grouped sentence files (primary output of tab
+1):</strong></p>
+<pre><code>{yyyy}-{mm}-{dd}-{file-number}-{ady|kbd}[-{variant}]-{domain-code(s), dash-separated}.txt</code></pre>
+<p>Examples: <code>2026-07-19-1-ady-5.txt</code> (Adyghe, no variant,
+domain 5 = General) or <code>2026-07-19-1-ady-RU-5-8.txt</code> (Adyghe,
+Russian-influenced variant, domains 5 and 8).</p>
+<p><strong>Each sentence ends up in exactly one file.</strong> The file
+it goes into is chosen by its full
+<code>(language, variant, domain-code combination)</code> — for a
+sentence tagged <code>5, 8</code>, that&#39;s the single file whose name
+contains <code>5-8</code>, never the <code>5</code> file <em>and</em>
+the <code>8</code> file. So the total number of sentences across every
+generated <code>.txt</code> file always equals the number of tagged rows
+in the source sheet — nothing is duplicated or dropped.</p>
+<p><strong>2. Additional files from the Validate/Transliterate engine
+(tab 2), named after the source file:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Mode</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>validate</code></td>
+<td><code>{filename}_val.tsv</code>,
+<code>{filename}_inval.tsv</code></td>
+</tr>
+<tr class="even">
+<td><code>stats</code></td>
+<td><code>{filename}_chars.tsv</code>,
+<code>{filename}_words.tsv</code></td>
+</tr>
+<tr class="odd">
+<td><code>trans</code></td>
+<td><code>{filename}_latn.txt</code></td>
+</tr>
+</tbody>
+</table>
+<p>This engine is a VBA port of <code>circ.py</code>; its rules and
+defaults are documented in the <a href="https://github.com/HarikalarKutusu/circassian-transliterate">circassian-transliterate
+repository</a>.</p>
+<h2 id="domain-field-codes-reference">Domain (Field) Codes
+Reference</h2>
+<p>From the <code>LUT</code> sheet — used in the <em>Alanlar /
+Domains</em> column:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Domain</th>
+<th>English</th>
+<th>Turkish</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>agriculture_food</td>
+<td>Agriculture and Food</td>
+<td>Tarım ve Yemek</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>automotive_transport</td>
+<td>Automotive and Transport</td>
+<td>Otomotiv ve Ulaşım</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>finance</td>
+<td>Finance</td>
+<td>Finans</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>service_retail</td>
+<td>Service and Retail</td>
+<td>Hizmet ve Alışveriş</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>general</td>
+<td>General</td>
+<td>Genel</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>healthcare</td>
+<td>Healthcare</td>
+<td>Sağlık</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>history_law_government</td>
+<td>History, Law and Government</td>
+<td>Tarih, Hukuk ve Kamu Yönetimi</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>language_fundamentals</td>
+<td>Language Fundamentals</td>
+<td>Dilin Temelleri</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>media_entertainment</td>
+<td>Media and Entertainment</td>
+<td>Medya ve Eğlence</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>nature_environment</td>
+<td>Nature and Environment</td>
+<td>Doğa ve Çevre</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>news_current_affairs</td>
+<td>News and Current Affairs</td>
+<td>Haberler ve Güncel Olaylar</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>technology_robotics</td>
+<td>Technology and Robotics</td>
+<td>Teknoloji ve Robotik</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>LUT</code> sheet also includes Adyghe and Russian names for
+each domain, for contributors working in those languages.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>&quot;Please select a destination folder&quot; / &quot;Please enter a valid
+line limit&quot;</strong> — Both a target folder and a numeric line limit are
+required before <em>Create TXT Files</em> or <em>Calculate Stats</em>
+will run.</li>
+<li><strong>Macros won&#39;t run</strong> — Make sure macros are enabled for
+the workbook (Trust Center, or <strong>Enable Content</strong> on the
+security bar), and that the file isn&#39;t blocked (right-click → Properties
+→ Unblock).</li>
+<li><strong>Nothing happens when saving <code>.txt</code> files</strong>
+— Confirm you have write permission on the destination folder.</li>
+<li>This tool is Windows + Excel desktop only; it will not run in Excel
+Online or Excel for Mac.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>Special thanks to <a href="https://github.com/HarikalarKutusu">@bozden</a> for the following
+work, which provided the infrastructure and the idea behind this
+application:</p>
+<ul>
+<li><strong><a href="https://github.com/HarikalarKutusu/circassian-transliterate">circassian-transliterate</a></strong>
+(<code>circ.py</code>) — developed by <a href="https://github.com/HarikalarKutusu">@bozden</a>.</li>
+<li>An Excel file customized for sentence preparation for MCV Adyghe and
+Kabardian ([ISO 639-2]: <code>ady</code>, <code>kbd</code>).</li>
+<li>The workbook&#39;s native VBA validation/transliteration engine
+(<code>mdlCircConst</code>, <code>mdlCircConstAdy</code>,
+<code>mdlCircConstKbd</code>, <code>mdlCircLib</code>,
+<code>mdlCircMain</code>) is a direct port of <code>circ.py</code>&#39;s
+logic, used and redistributed with @bozden&#39;s explicit permission.</li>
+</ul>
+<p><code>circassian-transliterate</code> itself uses Turkish
+transliteration tables for Adyghe (ady→tr) and Kabardian (kbd→tr)
+developed by <a href="https://github.com/nemerko">@nemerko</a>,
+alongside additional sentence-analysis and statistical-reporting
+functions.</p>
+<p>TXT File Creator &amp; Validator for MCV was developed by <a href="https://github.com/nemerko">nemerko</a> to:</p>
+<ul>
+<li>Place sentences, tagged by topic, into <code>.txt</code> files.</li>
+<li>Make it easy to validate prepared sentences against MCV&#39;s
+requirements — using a VBA engine ported from
+<code>circassian-transliterate</code> — so they can be loaded into the
+MCV system in bulk, without errors.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>This software is released under the <strong>Nemerko Limited Open
+License (NLO License)</strong>. It is source-visible and may be used
+under the following conditions:</p>
+<ol type="1">
+<li>The source code may be viewed and used for personal or educational
+purposes.</li>
+<li>No modifications, forks, or derivative works are permitted.</li>
+<li>Redistribution is allowed only in its original, unmodified
+form.</li>
+<li>Commercial use — including integration into paid products, services,
+or platforms — requires prior written permission from the author.</li>
+<li>Author attribution and this license text must remain intact in all
+copies.</li>
+<li>The software is provided &quot;as is&quot;, without any warranty or guarantee
+of performance.</li>
+</ol>
+<p>Copyright © 2025 M. Uğur Nemlioğlu
+<code>circassian-transliterate</code> (<code>circ.py</code>): © 2025 <a href="https://github.com/HarikalarKutusu">@bozden</a></p>
+<p>This is a source-available license, not an open-source license.</p>
+<blockquote>
+<p>Note: GitHub&#39;s default <strong>Fork</strong> button is enabled for
+all public repositories and can&#39;t be disabled per-repo. It doesn&#39;t
+override the license terms above, but it&#39;s worth knowing the button will
+still be visible.</p>
+</blockquote>
+<h2 id="version-history">Version History</h2>
+<p>VBA application version (see note above — the Excel workbook itself
+is versioned separately, currently 2.30).</p>
+<table>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v2.00</td>
+<td>2026-07-19</td>
+<td><strong>Major:</strong> validation and transliteration logic ported
+directly into VBA (<code>mdlCircConst</code>,
+<code>mdlCircConstAdy</code>, <code>mdlCircConstKbd</code>,
+<code>mdlCircLib</code>, <code>mdlCircMain</code>), removing the
+external Python / <code>circ.py</code> / <code>settings.ini</code>
+dependency for the <em>Validate/Transliterate</em> tab.</td>
+</tr>
+<tr class="even">
+<td>v1.12</td>
+<td>2025-11-09</td>
+<td>Added feature to automatically group sentences according to
+variants.</td>
+</tr>
+<tr class="odd">
+<td>v1.11</td>
+<td>2025-09-09</td>
+<td>Minor bug fix.</td>
+</tr>
+<tr class="even">
+<td>v1.10</td>
+<td>2025-08-15</td>
+<td>Added more error handling and user prompts.</td>
+</tr>
+<tr class="odd">
+<td>v1.01</td>
+<td>2025-07-21</td>
+<td><code>circ.py</code> integration paused, carried over to the next
+release.</td>
+</tr>
+<tr class="even">
+<td>v1.00</td>
+<td>2025-04-30</td>
+<td><code>.xlsx</code> file replaced with <code>.xlsm</code>; VBA form
+added.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
