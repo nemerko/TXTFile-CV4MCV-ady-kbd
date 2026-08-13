@@ -5,10 +5,10 @@ A Windows/Excel VBA tool that prepares Adyghe (ady) and Kabardian (kbd) sentence
 | | |
 |---|---|
 | **Design & Development** | [nemerko](https://github.com/nemerko) |
-| **Excel Workbook Version** | 2.30 |
-| **VBA Application Version** | 2.00 |
+| **Excel Workbook Version** | 2.3.0 |
+| **VBA Application Version** | 2.0.0 |
 | **Release Date** | 2026-07-19 |
-| **License** | [Nemerko Limited Open License (NLO License)](#license) — source-visible, non-commercial, no derivatives |
+| **License** | [NEMERKO Limited Open License (NLO License) v2.0](#license) — source-available; non-commercial use free, derivatives and commercial use by permission |
 | **Platform** | Windows + Microsoft Excel 2021 or newer (VBA) |
 
 > The **workbook** (sheets, `LUT`, templates, sample data) and the **VBA application** (the form and its macros) are versioned separately. The file name (`MCV-ady-kbd-txt-creator.xlsm`) stays stable across releases; the current workbook version is recorded in the `INFO` sheet's own "File Version History" table, and the [Version History](#version-history) below tracks the VBA application.
@@ -50,7 +50,7 @@ All of this is exposed through a single interactive form — no coding knowledge
 ## Features
 
 - Bulk-converts a prepared Excel sentence list into UTF-8 `.txt` files sized to MCV's per-file sentence limit.
-- Automatically groups sentences by language (ady/kbd), regional variant, and domain code (since v1.12).
+- Automatically groups sentences by language (ady/kbd), regional variant, and domain code (since v1.2.0).
 - One-click statistics: total files, total sentences, total groups, min/max/average sentences per file and per group.
 - Built-in VBA engine (ported from `circassian-transliterate`/`circ.py`) validates, generates stats for, and transliterates the generated files without leaving Excel — no Python installation needed.
 - Adjustable validation thresholds (min/max sentence length, min/max word count).
@@ -189,31 +189,32 @@ TXT File Creator & Validator for MCV was developed by [nemerko](https://github.c
 
 ## License
 
-This software is released under the **Nemerko Limited Open License (NLO License)**. It is source-visible and may be used under the following conditions:
+This software is released under the **NEMERKO Limited Open License (NLO License), v2.0**. It is source-available; it is not an open-source license as defined by the Open Source Initiative.
 
-1. The source code may be viewed and used for personal or educational purposes.
-2. No modifications, forks, or derivative works are permitted.
-3. Redistribution is allowed only in its original, unmodified form.
-4. Commercial use — including integration into paid products, services, or platforms — requires prior written permission from the author.
-5. Author attribution and this license text must remain intact in all copies.
-6. The software is provided "as is", without any warranty or guarantee of performance.
+**Purpose of these terms.** The restrictions below exist to keep tools and data belonging to endangered language communities from being commodified or forked away from those communities, while still allowing individuals, communities and researchers to use, study and benefit from the software.
 
-Copyright © 2025 M. Uğur Nemlioğlu
+1. **Use permitted without a request.** The source code may be viewed, run and used free of charge for personal, educational, academic-research and non-commercial language-documentation purposes. This expressly includes use by language-community volunteers who prepare, group or validate corpus data with the tool.
+2. **Redistribution.** Redistribution is permitted only in the original, unmodified form, with this license text and the author attribution intact.
+3. **Modifications, forks and derivative works.** Modifications, forks and derivative works require prior written permission from the author. Requests are assessed on the basis of the intended purpose. Permission may be granted free of charge or subject to a fee, may be granted with conditions, and may be refused. Citing the source does not substitute for permission.
+4. **Commercial use.** Commercial use — including integration into paid products, services or platforms — requires prior written permission from the author, under the same assessment as in clause 3.
+5. **How to request permission.** Permission requests should be submitted by opening an issue in this repository's issue tracker. A request should state who the applicant is, the intended purpose, the scope of the intended modification or use, and whether the use is commercial.
+6. **Third-party components.** Parts of this software are derived from `circassian-transliterate` (`circ.py`) by [@bozden](https://github.com/HarikalarKutusu) and are used and redistributed with the explicit permission of its author. Any permission granted under clauses 3 and 4 covers only the present author's own contributions; rights in the derived components remain with their original author and must be obtained separately from him.
+7. **No warranty.** The software is provided "as is", without any warranty or guarantee of performance.
+
+Copyright © 2025–2026 M. Uğur Nemlioğlu
 `circassian-transliterate` (`circ.py`): © 2025 [@bozden](https://github.com/HarikalarKutusu)
-
-This is a source-available license, not an open-source license.
 
 > Note: GitHub's default **Fork** button is enabled for all public repositories and can't be disabled per-repo. It doesn't override the license terms above, but it's worth knowing the button will still be visible.
 
 ## Version History
 
-VBA application version (see note above — the Excel workbook itself is versioned separately, currently 2.30).
+VBA application version (see note above — the Excel workbook itself is versioned separately, currently 2.3.0).
 
 | Version | Date | Changes |
 |---|---|---|
-| v2.00 | 2026-07-19 | **Major:** validation and transliteration logic ported directly into VBA (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`), removing the external Python / `circ.py` / `settings.ini` dependency for the *Validate/Transliterate* tab. |
-| v1.12 | 2025-11-09 | Added feature to automatically group sentences according to variants. |
-| v1.11 | 2025-09-09 | Minor bug fix. |
-| v1.10 | 2025-08-15 | Added more error handling and user prompts. |
-| v1.01 | 2025-07-21 | `circ.py` integration paused, carried over to the next release. |
-| v1.00 | 2025-04-30 | `.xlsx` file replaced with `.xlsm`; VBA form added. |
+| v2.0.0 | 2026-07-19 | **Major:** validation and transliteration logic ported directly into VBA (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`), removing the external Python / `circ.py` / `settings.ini` dependency for the *Validate/Transliterate* tab. |
+| v1.2.0 | 2025-11-09 | Added feature to automatically group sentences according to variants. |
+| v1.1.1 | 2025-09-09 | Minor bug fix. |
+| v1.1.0 | 2025-08-15 | Added more error handling and user prompts. |
+| v1.0.1 | 2025-07-21 | `circ.py` integration paused, carried over to the next release. |
+| v1.0.0 | 2025-04-30 | `.xlsx` file replaced with `.xlsm`; VBA form added. |
