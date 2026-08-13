@@ -92,11 +92,11 @@ built-in VBA engine ported from <a href="https://github.com/HarikalarKutusu/circ
 </tr>
 <tr class="even">
 <td><strong>Excel Workbook Version</strong></td>
-<td>2.30</td>
+<td>2.3.0</td>
 </tr>
 <tr class="odd">
 <td><strong>VBA Application Version</strong></td>
-<td>2.00</td>
+<td>2.0.0</td>
 </tr>
 <tr class="even">
 <td><strong>Release Date</strong></td>
@@ -104,8 +104,8 @@ built-in VBA engine ported from <a href="https://github.com/HarikalarKutusu/circ
 </tr>
 <tr class="odd">
 <td><strong>License</strong></td>
-<td><a href="#license">Nemerko Limited Open License (NLO License)</a> —
-source-visible, non-commercial, no derivatives</td>
+<td><a href="#license">NEMERKO Limited Open License (NLO License) v2.0</a> —
+source-available; non-commercial use free, derivatives and commercial use by permission</td>
 </tr>
 <tr class="even">
 <td><strong>Platform</strong></td>
@@ -170,7 +170,7 @@ knowledge required to operate it day-to-day.</p>
 <li>Bulk-converts a prepared Excel sentence list into UTF-8
 <code>.txt</code> files sized to MCV&#39;s per-file sentence limit.</li>
 <li>Automatically groups sentences by language (ady/kbd), regional
-variant, and domain code (since v1.12).</li>
+variant, and domain code (since v1.2.0).</li>
 <li>One-click statistics: total files, total sentences, total groups,
 min/max/average sentences per file and per group.</li>
 <li>Built-in VBA engine (ported from
@@ -403,8 +403,10 @@ Domains</em> column:</p>
 <tr class="header">
 <th>Code</th>
 <th>Domain</th>
-<th>English</th>
-<th>Turkish</th>
+<th>English (en)</th>
+<th>Adyghe (ady)</th>
+<th>Turkish (tr)</th>
+<th>Russian (ru)</th>
 </tr>
 </thead>
 <tbody>
@@ -412,78 +414,103 @@ Domains</em> column:</p>
 <td>1</td>
 <td>agriculture_food</td>
 <td>Agriculture and Food</td>
+<td>Мэкъу-мэщ ыкӏи гъомлапхъэ</td>
 <td>Tarım ve Yemek</td>
+<td>Сельское хозяйство и продовольствие</td>
 </tr>
 <tr class="even">
 <td>2</td>
 <td>automotive_transport</td>
 <td>Automotive and Transport</td>
+<td>Ку сектор ыкӏи транспорт</td>
 <td>Otomotiv ve Ulaşım</td>
+<td>Автомобилестроение и транспорт</td>
 </tr>
 <tr class="odd">
 <td>3</td>
 <td>finance</td>
 <td>Finance</td>
+<td>Финанс</td>
 <td>Finans</td>
+<td>Финансы</td>
 </tr>
 <tr class="even">
 <td>4</td>
 <td>service_retail</td>
 <td>Service and Retail</td>
+<td>Къулыкъу ыкӏи зырызыщэ</td>
 <td>Hizmet ve Alışveriş</td>
+<td>Сервис и розничная торговля</td>
 </tr>
 <tr class="odd">
 <td>5</td>
 <td>general</td>
 <td>General</td>
+<td>Пстэури</td>
 <td>Genel</td>
+<td>Общие сведения</td>
 </tr>
 <tr class="even">
 <td>6</td>
 <td>healthcare</td>
 <td>Healthcare</td>
+<td>Псауныгъэ</td>
 <td>Sağlık</td>
+<td>Здравоохранение</td>
 </tr>
 <tr class="odd">
 <td>7</td>
 <td>history_law_government</td>
 <td>History, Law and Government</td>
+<td>Тарихъ, хабзэ ыкӏи къэралыгъо</td>
 <td>Tarih, Hukuk ve Kamu Yönetimi</td>
+<td>История, право и государственное управление</td>
 </tr>
 <tr class="even">
 <td>8</td>
 <td>language_fundamentals</td>
 <td>Language Fundamentals</td>
+<td>Бзэм ылъапсэ (гущ. пае: пчъагъэхэр, хьарыфхэр, ахъщэ)</td>
 <td>Dilin Temelleri</td>
+<td>Основы языка</td>
 </tr>
 <tr class="odd">
 <td>9</td>
 <td>media_entertainment</td>
 <td>Media and Entertainment</td>
+<td>Медия ыкӏи зэщ тегъэуныгъ</td>
 <td>Medya ve Eğlence</td>
+<td>СМИ и развлечения</td>
 </tr>
 <tr class="even">
 <td>10</td>
 <td>nature_environment</td>
 <td>Nature and Environment</td>
+<td>Чӏыопсыр ыкӏи тыкъэзыуцухьэрэ дунаир</td>
 <td>Doğa ve Çevre</td>
+<td>Природа и окружающая среда</td>
 </tr>
 <tr class="odd">
 <td>11</td>
 <td>news_current_affairs</td>
 <td>News and Current Affairs</td>
+<td>Къэбархэр ыкӏи хъурэ-шӏэрэхэр</td>
 <td>Haberler ve Güncel Olaylar</td>
+<td>Новости и текущие события</td>
 </tr>
 <tr class="even">
 <td>12</td>
 <td>technology_robotics</td>
 <td>Technology and Robotics</td>
+<td>Технологие ыкӏи Роботик</td>
 <td>Teknoloji ve Robotik</td>
+<td>Технологии и робототехника</td>
 </tr>
 </tbody>
 </table>
-<p>The <code>LUT</code> sheet also includes Adyghe and Russian names for
-each domain, for contributors working in those languages.</p>
+<p>Domain labels are given in all four languages exactly as they appear in the
+<code>LUT</code> sheet, so contributors can work in whichever language they read most
+comfortably.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><strong>&quot;Please select a destination folder&quot; / &quot;Please enter a valid
@@ -528,25 +555,46 @@ requirements — using a VBA engine ported from
 MCV system in bulk, without errors.</li>
 </ul>
 <h2 id="license">License</h2>
-<p>This software is released under the <strong>Nemerko Limited Open
-License (NLO License)</strong>. It is source-visible and may be used
-under the following conditions:</p>
+<p>This software is released under the <strong>NEMERKO Limited Open
+License (NLO License), v2.0</strong>. It is source-available; it is not an
+open-source license as defined by the Open Source Initiative.</p>
+<p><strong>Purpose of these terms.</strong> The restrictions below exist to
+keep tools and data belonging to endangered language communities from being
+commodified or forked away from those communities, while still allowing
+individuals, communities and researchers to use, study and benefit from the
+software.</p>
 <ol type="1">
-<li>The source code may be viewed and used for personal or educational
-purposes.</li>
-<li>No modifications, forks, or derivative works are permitted.</li>
-<li>Redistribution is allowed only in its original, unmodified
-form.</li>
-<li>Commercial use — including integration into paid products, services,
-or platforms — requires prior written permission from the author.</li>
-<li>Author attribution and this license text must remain intact in all
-copies.</li>
-<li>The software is provided &quot;as is&quot;, without any warranty or guarantee
-of performance.</li>
+<li><strong>Use permitted without a request.</strong> The source code may be
+viewed, run and used free of charge for personal, educational,
+academic-research and non-commercial language-documentation purposes. This
+expressly includes use by language-community volunteers who prepare, group or
+validate corpus data with the tool.</li>
+<li><strong>Redistribution.</strong> Redistribution is permitted only in the
+original, unmodified form, with this license text and the author attribution
+intact.</li>
+<li><strong>Modifications, forks and derivative works.</strong> Modifications,
+forks and derivative works require prior written permission from the author.
+Requests are assessed on the basis of the intended purpose. Permission may be
+granted free of charge or subject to a fee, may be granted with conditions, and
+may be refused. Citing the source does not substitute for permission.</li>
+<li><strong>Commercial use.</strong> Commercial use — including integration
+into paid products, services or platforms — requires prior written permission
+from the author, under the same assessment as in clause 3.</li>
+<li><strong>How to request permission.</strong> Permission requests should be
+submitted by opening an issue in this repository&#39;s issue tracker. A request
+should state who the applicant is, the intended purpose, the scope of the
+intended modification or use, and whether the use is commercial.</li>
+<li><strong>Third-party components.</strong> Parts of this software are derived
+from <code>circassian-transliterate</code> (<code>circ.py</code>) by <a href="https://github.com/HarikalarKutusu">@bozden</a> and are used and
+redistributed with the explicit permission of its author. Any permission
+granted under clauses 3 and 4 covers only the present author&#39;s own
+contributions; rights in the derived components remain with their original
+author and must be obtained separately from him.</li>
+<li><strong>No warranty.</strong> The software is provided &quot;as is&quot;,
+without any warranty or guarantee of performance.</li>
 </ol>
-<p>Copyright © 2025 M. Uğur Nemlioğlu
+<p>Copyright © 2025–2026 M. Uğur Nemlioğlu
 <code>circassian-transliterate</code> (<code>circ.py</code>): © 2025 <a href="https://github.com/HarikalarKutusu">@bozden</a></p>
-<p>This is a source-available license, not an open-source license.</p>
 <blockquote>
 <p>Note: GitHub&#39;s default <strong>Fork</strong> button is enabled for
 all public repositories and can&#39;t be disabled per-repo. It doesn&#39;t
@@ -555,53 +603,53 @@ still be visible.</p>
 </blockquote>
 <h2 id="version-history">Version History</h2>
 <p>VBA application version (see note above — the Excel workbook itself
-is versioned separately, currently 2.30).</p>
+is versioned separately, currently 2.3.0).</p>
+<p>Versions follow <a href="https://semver.org/">Semantic Versioning</a>: <code>MAJOR.MINOR.PATCH</code> — <strong>major</strong> for changes that break compatibility, <strong>minor</strong> for backward-compatible new features, <strong>patch</strong> for backward-compatible fixes.</p>
 <table>
 <thead>
 <tr class="header">
 <th>Version</th>
+<th>Type</th>
 <th>Date</th>
 <th>Changes</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>v2.00</td>
+<td>v2.0.0</td>
+<td>major</td>
 <td>2026-07-19</td>
-<td><strong>Major:</strong> validation and transliteration logic ported
-directly into VBA (<code>mdlCircConst</code>,
-<code>mdlCircConstAdy</code>, <code>mdlCircConstKbd</code>,
-<code>mdlCircLib</code>, <code>mdlCircMain</code>), removing the
-external Python / <code>circ.py</code> / <code>settings.ini</code>
-dependency for the <em>Validate/Transliterate</em> tab.</td>
+<td>Validation and transliteration logic ported directly into VBA (<code>mdlCircConst</code>, <code>mdlCircConstAdy</code>, <code>mdlCircConstKbd</code>, <code>mdlCircLib</code>, <code>mdlCircMain</code>), removing the external Python / <code>circ.py</code> / <code>settings.ini</code> dependency for the <em>Validate/Transliterate</em> tab.</td>
 </tr>
 <tr class="even">
-<td>v1.12</td>
+<td>v1.2.0</td>
+<td>minor</td>
 <td>2025-11-09</td>
-<td>Added feature to automatically group sentences according to
-variants.</td>
+<td>Added feature to automatically group sentences according to variants.</td>
 </tr>
 <tr class="odd">
-<td>v1.11</td>
+<td>v1.1.1</td>
+<td>patch</td>
 <td>2025-09-09</td>
-<td>Minor bug fix.</td>
+<td>Bug fix.</td>
 </tr>
 <tr class="even">
-<td>v1.10</td>
+<td>v1.1.0</td>
+<td>minor</td>
 <td>2025-08-15</td>
 <td>Added more error handling and user prompts.</td>
 </tr>
 <tr class="odd">
-<td>v1.01</td>
+<td>v1.0.1</td>
+<td>patch</td>
 <td>2025-07-21</td>
-<td><code>circ.py</code> integration paused, carried over to the next
-release.</td>
+<td><code>circ.py</code> integration paused, carried over to the next release.</td>
 </tr>
 <tr class="even">
-<td>v1.00</td>
+<td>v1.0.0</td>
+<td>major</td>
 <td>2025-04-30</td>
-<td><code>.xlsx</code> file replaced with <code>.xlsm</code>; VBA form
-added.</td>
+<td><code>.xlsx</code> file replaced with <code>.xlsm</code>; VBA form added.</td>
 </tr>
 </tbody>
 </table>

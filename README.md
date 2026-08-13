@@ -148,22 +148,22 @@ This engine is a VBA port of `circ.py`; its rules and defaults are documented in
 
 From the `LUT` sheet — used in the *Alanlar / Domains* column:
 
-| Code | Domain | English | Turkish |
-|---|---|---|---|
-| 1 | agriculture_food | Agriculture and Food | Tarım ve Yemek |
-| 2 | automotive_transport | Automotive and Transport | Otomotiv ve Ulaşım |
-| 3 | finance | Finance | Finans |
-| 4 | service_retail | Service and Retail | Hizmet ve Alışveriş |
-| 5 | general | General | Genel |
-| 6 | healthcare | Healthcare | Sağlık |
-| 7 | history_law_government | History, Law and Government | Tarih, Hukuk ve Kamu Yönetimi |
-| 8 | language_fundamentals | Language Fundamentals | Dilin Temelleri |
-| 9 | media_entertainment | Media and Entertainment | Medya ve Eğlence |
-| 10 | nature_environment | Nature and Environment | Doğa ve Çevre |
-| 11 | news_current_affairs | News and Current Affairs | Haberler ve Güncel Olaylar |
-| 12 | technology_robotics | Technology and Robotics | Teknoloji ve Robotik |
+| Code | Domain | English (en) | Adyghe (ady) | Turkish (tr) | Russian (ru) |
+|---|---|---|---|---|---|
+| 1 | agriculture_food | Agriculture and Food | Мэкъу-мэщ ыкӏи гъомлапхъэ | Tarım ve Yemek | Сельское хозяйство и продовольствие |
+| 2 | automotive_transport | Automotive and Transport | Ку сектор ыкӏи транспорт | Otomotiv ve Ulaşım | Автомобилестроение и транспорт |
+| 3 | finance | Finance | Финанс | Finans | Финансы |
+| 4 | service_retail | Service and Retail | Къулыкъу ыкӏи зырызыщэ | Hizmet ve Alışveriş | Сервис и розничная торговля |
+| 5 | general | General | Пстэури | Genel | Общие сведения |
+| 6 | healthcare | Healthcare | Псауныгъэ | Sağlık | Здравоохранение |
+| 7 | history_law_government | History, Law and Government | Тарихъ, хабзэ ыкӏи къэралыгъо | Tarih, Hukuk ve Kamu Yönetimi | История, право и государственное управление |
+| 8 | language_fundamentals | Language Fundamentals | Бзэм ылъапсэ (гущ. пае: пчъагъэхэр, хьарыфхэр, ахъщэ) | Dilin Temelleri | Основы языка |
+| 9 | media_entertainment | Media and Entertainment | Медия ыкӏи зэщ тегъэуныгъ | Medya ve Eğlence | СМИ и развлечения |
+| 10 | nature_environment | Nature and Environment | Чӏыопсыр ыкӏи тыкъэзыуцухьэрэ дунаир | Doğa ve Çevre | Природа и окружающая среда |
+| 11 | news_current_affairs | News and Current Affairs | Къэбархэр ыкӏи хъурэ-шӏэрэхэр | Haberler ve Güncel Olaylar | Новости и текущие события |
+| 12 | technology_robotics | Technology and Robotics | Технологие ыкӏи Роботик | Teknoloji ve Robotik | Технологии и робототехника |
 
-The `LUT` sheet also includes Adyghe and Russian names for each domain, for contributors working in those languages.
+Domain labels are given in all four languages exactly as they appear in the `LUT` sheet, so contributors can work in whichever language they read most comfortably.
 
 ## Troubleshooting
 
@@ -210,11 +210,13 @@ Copyright © 2025–2026 M. Uğur Nemlioğlu
 
 VBA application version (see note above — the Excel workbook itself is versioned separately, currently 2.3.0).
 
-| Version | Date | Changes |
-|---|---|---|
-| v2.0.0 | 2026-07-19 | **Major:** validation and transliteration logic ported directly into VBA (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`), removing the external Python / `circ.py` / `settings.ini` dependency for the *Validate/Transliterate* tab. |
-| v1.2.0 | 2025-11-09 | Added feature to automatically group sentences according to variants. |
-| v1.1.1 | 2025-09-09 | Minor bug fix. |
-| v1.1.0 | 2025-08-15 | Added more error handling and user prompts. |
-| v1.0.1 | 2025-07-21 | `circ.py` integration paused, carried over to the next release. |
-| v1.0.0 | 2025-04-30 | `.xlsx` file replaced with `.xlsm`; VBA form added. |
+Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH` — **major** for changes that break compatibility, **minor** for backward-compatible new features, **patch** for backward-compatible fixes.
+
+| Version | Type | Date | Changes |
+|---|---|---|---|
+| v2.0.0 | major | 2026-07-19 | Validation and transliteration logic ported directly into VBA (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`), removing the external Python / `circ.py` / `settings.ini` dependency for the *Validate/Transliterate* tab. |
+| v1.2.0 | minor | 2025-11-09 | Added feature to automatically group sentences according to variants. |
+| v1.1.1 | patch | 2025-09-09 | Bug fix. |
+| v1.1.0 | minor | 2025-08-15 | Added more error handling and user prompts. |
+| v1.0.1 | patch | 2025-07-21 | `circ.py` integration paused, carried over to the next release. |
+| v1.0.0 | major | 2025-04-30 | `.xlsx` file replaced with `.xlsm`; VBA form added. |
