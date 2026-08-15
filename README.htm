@@ -96,11 +96,11 @@ built-in VBA engine ported from <a href="https://github.com/HarikalarKutusu/circ
 </tr>
 <tr class="odd">
 <td><strong>VBA Application Version</strong></td>
-<td>2.0.0</td>
+<td>2.1.0</td>
 </tr>
 <tr class="even">
 <td><strong>Release Date</strong></td>
-<td>2026-07-19</td>
+<td>2026-08-15</td>
 </tr>
 <tr class="odd">
 <td><strong>License</strong></td>
@@ -146,6 +146,7 @@ classify Adyghe and Kabardian (Circassian languages) sentences into
 topics, save them in <code>.txt</code> format with UTF-8 encoding,
 validate these files, compute statistics, and perform Turkish-letter
 transliteration efficiently and error-free.</p>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="why-this-tool-exists">Why this tool exists</h2>
 <p>Unlike other, more common languages, preparing and submitting Adyghe
 and Kabardian sentences directly through the Mozilla Common Voice web
@@ -165,6 +166,7 @@ rules.</li>
 </ul>
 <p>All of this is exposed through a single interactive form — no coding
 knowledge required to operate it day-to-day.</p>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="features">Features</h2>
 <ul>
 <li>Bulk-converts a prepared Excel sentence list into UTF-8
@@ -181,10 +183,9 @@ leaving Excel — no Python installation needed.</li>
 word count).</li>
 </ul>
 <blockquote>
-<p><strong>Confirmed (2026-07-19):</strong> the native VBA engine&#39;s
-output has been cross-checked byte-for-byte against the original
-<code>circ.py</code> on real generated files and matches exactly. See <a href="#credits">Credits</a> for attribution.</p>
+<p><strong>On the relationship with <code>circ.py</code>:</strong> the VBA engine originated as a port of <code>circ.py</code>. The port itself, and the byte-for-byte comparison made against the original script at the time, are described in the <strong>v2.0.0</strong> release.</p>
 </blockquote>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Windows 10/11</strong> — the tool uses the Windows folder
@@ -201,6 +202,7 @@ added, since the workbook creates it via late binding
 <p>No Python installation and no external <code>circ.py</code> file are
 required — validation, transliteration, and statistics all run natively
 inside the workbook&#39;s VBA project.</p>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="installation--first-time-setup">Installation &amp; First-Time
 Setup</h2>
 <ol type="1">
@@ -212,6 +214,10 @@ from the internet, you may first need to right-click it →
 <strong>Properties</strong> → <strong>Unblock</strong>.)</li>
 </ol>
 <p>That&#39;s it — no separate interpreter or external tool to install.</p>
+<blockquote>
+<p><strong>Reading the VBA source.</strong> The VBA project is protected with the password <code>1</code>. The lock is there to stop the macros being edited by accident, not to hide anything: this tool is source-available, and the password is published here so that anyone can open the project and read the modules. VBA project protection is weak by design and is not a security measure.</p>
+</blockquote>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="workbook-structure">Workbook Structure</h2>
 <table>
 <thead>
@@ -306,6 +312,7 @@ comma-separated (e.g. <code>5, 8</code>). Defaults to <code>5</code>
 </tr>
 </tbody>
 </table>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="usage">Usage</h2>
 <h3 id="1-prepare-your-sentences">1. Prepare your sentences</h3>
 <p>Copy the <code>ady-Cyrl-{empty}</code> sheet, rename it for your
@@ -346,6 +353,7 @@ in-process — there&#39;s no external window to wait for. The console log and
 a final &quot;Process completed for all files&quot; message confirm when it&#39;s
 done.</li>
 </ol>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="output-file-formats">Output File Formats</h2>
 <ul>
 <li><code>.txt</code> (UTF-8)</li>
@@ -394,6 +402,7 @@ in the source sheet — nothing is duplicated or dropped.</p>
 <p>This engine is a VBA port of <code>circ.py</code>; its rules and
 defaults are documented in the <a href="https://github.com/HarikalarKutusu/circassian-transliterate">circassian-transliterate
 repository</a>.</p>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="domain-field-codes-reference">Domain (Field) Codes
 Reference</h2>
 <p>From the <code>LUT</code> sheet — used in the <em>Alanlar /
@@ -511,6 +520,7 @@ Domains</em> column:</p>
 <p>Domain labels are given in all four languages exactly as they appear in the
 <code>LUT</code> sheet, so contributors can work in whichever language they read most
 comfortably.</p>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><strong>&quot;Please select a destination folder&quot; / &quot;Please enter a valid
@@ -526,6 +536,7 @@ security bar), and that the file isn&#39;t blocked (right-click → Properties
 <li>This tool is Windows + Excel desktop only; it will not run in Excel
 Online or Excel for Mac.</li>
 </ul>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="credits">Credits</h2>
 <p>Special thanks to <a href="https://github.com/HarikalarKutusu">@bozden</a> for the following
 work, which provided the infrastructure and the idea behind this
@@ -538,7 +549,7 @@ Kabardian ([ISO 639-2]: <code>ady</code>, <code>kbd</code>).</li>
 <li>The workbook&#39;s native VBA validation/transliteration engine
 (<code>mdlCircConst</code>, <code>mdlCircConstAdy</code>,
 <code>mdlCircConstKbd</code>, <code>mdlCircLib</code>,
-<code>mdlCircMain</code>) is a direct port of <code>circ.py</code>&#39;s
+<code>mdlCircMain</code>) originated as a direct port of <code>circ.py</code>&#39;s
 logic, used and redistributed with @bozden&#39;s explicit permission.</li>
 </ul>
 <p><code>circassian-transliterate</code> itself uses Turkish
@@ -554,6 +565,7 @@ requirements — using a VBA engine ported from
 <code>circassian-transliterate</code> — so they can be loaded into the
 MCV system in bulk, without errors.</li>
 </ul>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="license">License</h2>
 <p>This software is released under the <strong>NEMERKO Limited Open
 License (NLO License), v2.0</strong>. It is source-available; it is not an
@@ -601,6 +613,7 @@ all public repositories and can&#39;t be disabled per-repo. It doesn&#39;t
 override the license terms above, but it&#39;s worth knowing the button will
 still be visible.</p>
 </blockquote>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 <h2 id="version-history">Version History</h2>
 <p>VBA application version (see note above — the Excel workbook itself
 is versioned separately, currently 2.3.0).</p>
@@ -616,36 +629,42 @@ is versioned separately, currently 2.3.0).</p>
 </thead>
 <tbody>
 <tr class="odd">
+<td>v2.1.0</td>
+<td>minor</td>
+<td>2026-08-15</td>
+<td>Adds the three dialectal letters <code>гь</code>, <code>кь</code> and <code>кӏь</code> to the Adyghe and Kabardian mappers (<code>gg</code>, <code>kk</code>, <code>kk'</code>), and ships three corrections to the Adyghe mapper that were made after v2.0.0 was released. <strong>Affects output:</strong> (1) the dialectal letters were not defined, so the trailing <code>ь</code> was dropped and distinct words collapsed onto the same result — <code>гьэ</code> and <code>гэ</code> both produced <code>ge</code>; (2) the uppercase palochka <code>Ӏ</code> mapped to an empty string, so a word-initial <code>Ӏоф</code> came out as <code>of</code> instead of <code>&#39;of</code>; (3) the Latin form of <code>кӏо</code> ended with a Cyrillic <code>о</code> (U+043E) instead of the Latin <code>o</code>. A rule for <code>ӏу</code> that could never match was also removed; that one does not change output.</td>
+</tr>
+<tr class="even">
 <td>v2.0.0</td>
 <td>major</td>
 <td>2026-07-19</td>
 <td>Validation and transliteration logic ported directly into VBA (<code>mdlCircConst</code>, <code>mdlCircConstAdy</code>, <code>mdlCircConstKbd</code>, <code>mdlCircLib</code>, <code>mdlCircMain</code>), removing the external Python / <code>circ.py</code> / <code>settings.ini</code> dependency for the <em>Validate/Transliterate</em> tab.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>v1.2.0</td>
 <td>minor</td>
 <td>2025-11-09</td>
 <td>Added feature to automatically group sentences according to variants.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>v1.1.1</td>
 <td>patch</td>
 <td>2025-09-09</td>
 <td>Bug fix.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>v1.1.0</td>
 <td>minor</td>
 <td>2025-08-15</td>
 <td>Added more error handling and user prompts.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>v1.0.1</td>
 <td>patch</td>
 <td>2025-07-21</td>
 <td><code>circ.py</code> integration paused, carried over to the next release.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>v1.0.0</td>
 <td>major</td>
 <td>2025-04-30</td>
@@ -653,5 +672,6 @@ is versioned separately, currently 2.3.0).</p>
 </tr>
 </tbody>
 </table>
+<p><sub><a href="#table-of-contents">↑ Contents</a></sub></p>
 </body>
 </html>

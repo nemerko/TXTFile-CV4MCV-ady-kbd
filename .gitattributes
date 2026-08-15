@@ -1,0 +1,9 @@
+# Line endings are normalised to LF in the repository and in the working tree,
+# so that a checkout produces the same bytes on every platform and with every
+# client. Recorded here rather than in a per-machine git setting so that it
+# cannot be lost by cloning somewhere else.
+
+* text=auto eol=lf
+
+# The workbook is binary; git must never touch its contents.
+*.xlsm binary

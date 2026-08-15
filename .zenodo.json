@@ -1,0 +1,32 @@
+{
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "title": "TXT File Creator & Validator for MCV (ady, kbd)",
+  "description": "An Excel/VBA application for Adyghe (ady) and Kabardian (kbd) sentence collection for Mozilla Common Voice. It classifies sentences by topic, writes UTF-8 .txt files in the format the corpus requires, validates them, computes statistics, and transliterates Cyrillic into Turkish Latin letters. The transliteration and validation logic is ported into VBA, so the tool needs nothing beyond Excel.",
+  "creators": [
+    {
+      "name": "Nemlioğlu, M. Uğur",
+      "orcid": "0000-0002-1969-2356"
+    }
+  ],
+  "keywords": [
+    "Adyghe",
+    "Kabardian",
+    "Circassian",
+    "Mozilla Common Voice",
+    "speech corpus",
+    "transliteration",
+    "validation",
+    "VBA",
+    "endangered languages",
+    "language documentation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.21940474",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

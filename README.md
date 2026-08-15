@@ -6,8 +6,8 @@ A Windows/Excel VBA tool that prepares Adyghe (ady) and Kabardian (kbd) sentence
 |---|---|
 | **Design & Development** | [nemerko](https://github.com/nemerko) |
 | **Excel Workbook Version** | 2.3.0 |
-| **VBA Application Version** | 2.0.0 |
-| **Release Date** | 2026-07-19 |
+| **VBA Application Version** | 2.1.0 |
+| **Release Date** | 2026-08-15 |
 | **License** | [NEMERKO Limited Open License (NLO License) v2.0](#license) — source-available; non-commercial use free, derivatives and commercial use by permission |
 | **Platform** | Windows + Microsoft Excel 2021 or newer (VBA) |
 
@@ -33,6 +33,8 @@ A Windows/Excel VBA tool that prepares Adyghe (ady) and Kabardian (kbd) sentence
 
 TXT File Creator & Validator is a VBA application designed to classify Adyghe and Kabardian (Circassian languages) sentences into topics, save them in `.txt` format with UTF-8 encoding, validate these files, compute statistics, and perform Turkish-letter transliteration efficiently and error-free.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Why this tool exists
 
 Unlike other, more common languages, preparing and submitting Adyghe and Kabardian sentences directly through the Mozilla Common Voice web portal can run into a range of problems: unsupported or inconsistent characters, spelling variation, and the fact that most native speakers of these endangered languages are not literate in them.
@@ -47,6 +49,8 @@ With this tool, sentences are first collected in an Excel workbook, tagged by to
 
 All of this is exposed through a single interactive form — no coding knowledge required to operate it day-to-day.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Features
 
 - Bulk-converts a prepared Excel sentence list into UTF-8 `.txt` files sized to MCV's per-file sentence limit.
@@ -55,7 +59,9 @@ All of this is exposed through a single interactive form — no coding knowledge
 - Built-in VBA engine (ported from `circassian-transliterate`/`circ.py`) validates, generates stats for, and transliterates the generated files without leaving Excel — no Python installation needed.
 - Adjustable validation thresholds (min/max sentence length, min/max word count).
 
-> **Confirmed (2026-07-19):** the native VBA engine's output has been cross-checked byte-for-byte against the original `circ.py` on real generated files and matches exactly. See [Credits](#credits) for attribution.
+> **On the relationship with `circ.py`:** the VBA engine originated as a port of `circ.py`. The port itself, and the byte-for-byte comparison made against the original script at the time, are described in the **v2.0.0** release.
+
+<sub>[↑ Contents](#table-of-contents)</sub>
 
 ## Requirements
 
@@ -65,6 +71,8 @@ All of this is exposed through a single interactive form — no coding knowledge
 
 No Python installation and no external `circ.py` file are required — validation, transliteration, and statistics all run natively inside the workbook's VBA project.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Installation & First-Time Setup
 
 1. Download or clone this repository.
@@ -72,6 +80,14 @@ No Python installation and no external `circ.py` file are required — validatio
 3. If Excel shows a security warning bar, click **Enable Content** to allow the macros to run. (If the file was downloaded from the internet, you may first need to right-click it → **Properties** → **Unblock**.)
 
 That's it — no separate interpreter or external tool to install.
+
+> **Reading the VBA source.** The VBA project is protected with the password `1`.
+> The lock is there to stop the macros being edited by accident, not to hide
+> anything: this tool is source-available, and the password is published here so
+> that anyone can open the project and read the modules. VBA project protection is
+> weak by design and is not a security measure.
+
+<sub>[↑ Contents](#table-of-contents)</sub>
 
 ## Workbook Structure
 
@@ -94,6 +110,8 @@ That's it — no separate interpreter or external tool to install.
 | F | Kelime / Words | Word count, calculated automatically from column D (formula — don't edit). |
 | G | Alanlar / Domains | One to three domain codes from the `LUT` sheet, comma-separated (e.g. `5, 8`). Defaults to `5` (General) until changed. |
 | H, I | Onay-1 / Onay-2 (Verified-1/2) | Reserved for a two-stage review/proofreading sign-off. |
+
+<sub>[↑ Contents](#table-of-contents)</sub>
 
 ## Usage
 
@@ -118,6 +136,8 @@ Click the **Create TXT Files(s)** button on the workbook to open the `TXT File C
 1. Choose a **Mode** (`validate`, `stats`, or `trans`) and a **Lang. Code** (`ady` or `kbd`). The action button relabels itself to match, e.g. *"validate ady TXT files"*.
 2. Optionally tick the checkbox to enable custom validation parameters (min/max sentence length, min/max word count); otherwise the built-in defaults are used.
 3. Click the action button. Each generated file is processed instantly, in-process — there's no external window to wait for. The console log and a final "Process completed for all files" message confirm when it's done.
+
+<sub>[↑ Contents](#table-of-contents)</sub>
 
 ## Output File Formats
 
@@ -144,6 +164,8 @@ Examples: `2026-07-19-1-ady-5.txt` (Adyghe, no variant, domain 5 = General) or `
 
 This engine is a VBA port of `circ.py`; its rules and defaults are documented in the [circassian-transliterate repository](https://github.com/HarikalarKutusu/circassian-transliterate).
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Domain (Field) Codes Reference
 
 From the `LUT` sheet — used in the *Alanlar / Domains* column:
@@ -165,6 +187,8 @@ From the `LUT` sheet — used in the *Alanlar / Domains* column:
 
 Domain labels are given in all four languages exactly as they appear in the `LUT` sheet, so contributors can work in whichever language they read most comfortably.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Troubleshooting
 
 - **"Please select a destination folder" / "Please enter a valid line limit"** — Both a target folder and a numeric line limit are required before *Create TXT Files* or *Calculate Stats* will run.
@@ -172,13 +196,15 @@ Domain labels are given in all four languages exactly as they appear in the `LUT
 - **Nothing happens when saving `.txt` files** — Confirm you have write permission on the destination folder.
 - This tool is Windows + Excel desktop only; it will not run in Excel Online or Excel for Mac.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Credits
 
 Special thanks to [@bozden](https://github.com/HarikalarKutusu) for the following work, which provided the infrastructure and the idea behind this application:
 
 - **[circassian-transliterate](https://github.com/HarikalarKutusu/circassian-transliterate)** (`circ.py`) — developed by [@bozden](https://github.com/HarikalarKutusu).
 - An Excel file customized for sentence preparation for MCV Adyghe and Kabardian ([ISO 639-2]: `ady`, `kbd`).
-- The workbook's native VBA validation/transliteration engine (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`) is a direct port of `circ.py`'s logic, used and redistributed with @bozden's explicit permission.
+- The workbook's native VBA validation/transliteration engine (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`) originated as a direct port of `circ.py`'s logic, used and redistributed with @bozden's explicit permission.
 
 `circassian-transliterate` itself uses Turkish transliteration tables for Adyghe (ady→tr) and Kabardian (kbd→tr) developed by [@nemerko](https://github.com/nemerko), alongside additional sentence-analysis and statistical-reporting functions.
 
@@ -186,6 +212,8 @@ TXT File Creator & Validator for MCV was developed by [nemerko](https://github.c
 
 - Place sentences, tagged by topic, into `.txt` files.
 - Make it easy to validate prepared sentences against MCV's requirements — using a VBA engine ported from `circassian-transliterate` — so they can be loaded into the MCV system in bulk, without errors.
+
+<sub>[↑ Contents](#table-of-contents)</sub>
 
 ## License
 
@@ -206,6 +234,8 @@ Copyright © 2025–2026 M. Uğur Nemlioğlu
 
 > Note: GitHub's default **Fork** button is enabled for all public repositories and can't be disabled per-repo. It doesn't override the license terms above, but it's worth knowing the button will still be visible.
 
+<sub>[↑ Contents](#table-of-contents)</sub>
+
 ## Version History
 
 VBA application version (see note above — the Excel workbook itself is versioned separately, currently 2.3.0).
@@ -214,9 +244,12 @@ Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH` 
 
 | Version | Type | Date | Changes |
 |---|---|---|---|
+| v2.1.0 | minor | 2026-08-15 | Adds the three dialectal letters `гь`, `кь` and `кӏь` to the Adyghe and Kabardian mappers (`gg`, `kk`, `kk'`), and ships three corrections to the Adyghe mapper that were made after v2.0.0 was released. **Affects output:** (1) the dialectal letters were not defined, so the trailing `ь` was dropped and distinct words collapsed onto the same result — `гьэ` and `гэ` both produced `ge`; (2) the uppercase palochka `Ӏ` mapped to an empty string, so a word-initial `Ӏоф` came out as `of` instead of `'of`; (3) the Latin form of `кӏо` ended with a Cyrillic `о` (U+043E) instead of the Latin `o`. A rule for `ӏу` that could never match was also removed; that one does not change output. |
 | v2.0.0 | major | 2026-07-19 | Validation and transliteration logic ported directly into VBA (`mdlCircConst`, `mdlCircConstAdy`, `mdlCircConstKbd`, `mdlCircLib`, `mdlCircMain`), removing the external Python / `circ.py` / `settings.ini` dependency for the *Validate/Transliterate* tab. |
 | v1.2.0 | minor | 2025-11-09 | Added feature to automatically group sentences according to variants. |
 | v1.1.1 | patch | 2025-09-09 | Bug fix. |
 | v1.1.0 | minor | 2025-08-15 | Added more error handling and user prompts. |
 | v1.0.1 | patch | 2025-07-21 | `circ.py` integration paused, carried over to the next release. |
 | v1.0.0 | major | 2025-04-30 | `.xlsx` file replaced with `.xlsm`; VBA form added. |
+
+<sub>[↑ Contents](#table-of-contents)</sub>
